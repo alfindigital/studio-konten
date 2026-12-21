@@ -130,6 +130,24 @@ export function paintClip(clip) {
 
 const frame = () => new Promise((resolve) => requestAnimationFrame(resolve));
 
+// Kalau browser menahan suara, resume() tidak pernah selesai. Jangan ikut menunggu selamanya.
+export async function startAudio(audio, signal, ms = 3000) {
+  let timer;
+  let stop;
+  try {
+    await Promise.race([
+      audio.resume(),
+      new Promise((resolve) => { timer = setTimeout(resolve, ms); }),
+      new Promise((resolve, reject) => { stop = () => reject(signal.reason); signal.addEventListener('abort', stop); }),
+    ]);
+  } finally {
+    clearTimeout(timer);
+    signal.removeEventListener('abort', stop);
+  }
+  signal.throwIfAborted();
+  if (audio.state !== 'running') throw new Error('Browser menahan suara untuk halaman ini. Tekan tombolnya sekali lagi.');
+}
+
 // segments: [{ rt, from, to }]. Selesai setelah potongan terakhir habis.
 export async function runSegments({ segments, canvas, fit, signal, onProgress, recorder, onSwitch }) {
   const g = canvas.getContext('2d');
@@ -199,7 +217,7 @@ export async function recordVideo({ make, width, height, fit, signal, onProgress
   let stream = null;
   try {
     signal.throwIfAborted();
-    await audio.resume();
+    await startAudio(audio, abort.signal);
     const output = audio.createMediaStreamDestination();
     // sumber senyap supaya trek suara selalu ada, juga untuk klip tanpa suara
     const silence = audio.createConstantSource();
@@ -210,7 +228,6 @@ export async function recordVideo({ make, width, height, fit, signal, onProgress
     canvas.height = height;
     segments = make(audio, output);
     for (const s of segments) await s.rt.seek(s.from);
-    if (audio.state !== 'running') throw new Error('Suara belum diizinkan browser. Tekan tombol ekspor sekali lagi.');
     segments[0].rt.draw(canvas.getContext('2d'), width, height, fit);
     stream = canvas.captureStream(30);
     for (const track of output.stream.getAudioTracks()) stream.addTrack(track);
@@ -271,7 +288,7 @@ export function createPlayer(canvas) {
     session = own;
     let segments = [];
     try {
-      await audio.resume();
+      await startAudio(audio, own.abort.signal);
       segments = make(audio, gain);
       await runSegments({ segments, canvas, fit, signal: own.abort.signal, onProgress, onSwitch });
       onEnd?.();
