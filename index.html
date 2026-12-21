@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; media-src blob:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Studio Konten: cek takarir, banding pembuka, foto katalog, angka bergerak</title>
+<meta name="description" content="Empat alat untuk penjual dan pembuat konten: periksa takarir, bandingkan tiga pembuka video, rapikan foto produk, dan animasikan dua angka. Tanpa akun, tanpa unggah.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#15171c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Studio Konten">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#main" id="skip">Lewati ke isi</a>
+<header class="top">
+  <a class="brand" href="#/">Studio Konten</a>
+  <nav class="tabs" aria-label="Menu utama">
+    <a href="#/takarir" data-tab="takarir">Takarir</a>
+    <a href="#/pembuka" data-tab="pembuka">Pembuka</a>
+    <a href="#/foto" data-tab="foto">Foto</a>
+    <a href="#/angka" data-tab="angka">Angka</a>
+    <a href="#/data" data-tab="data">Data</a>
+  </nav>
+</header>
+<div id="banners" class="banners"></div>
+<main id="main" tabindex="-1"><p>Memuat...</p></main>
+<dialog id="dlg"></dialog>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<noscript><p class="banner">Studio Konten butuh JavaScript aktif di browser.</p></noscript>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
