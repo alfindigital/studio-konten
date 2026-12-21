@@ -2,7 +2,7 @@
 
 Empat alat offline untuk penjual, pembuat iklan, warung makan, dan guru yang membuat video pendek dan unggahan produk. Jalan di browser, tanpa akun, tanpa tanda air, tanpa AI, dan tidak ada berkas yang diunggah.
 
-**Coba langsung:** DEMO_URL
+**Coba langsung:** https://studio-konten.pages.dev
 
 ## Yang bisa dilakukan
 
