@@ -1,0 +1,23 @@
+---
+// Bagian penjelasan: judul, paragraf, langkah, daftar, tabel, contoh teks, lalu tanya jawab.
+const { bagian, tanyaJawab } = Astro.props;
+// Rp dan angkanya tidak boleh terpisah baris.
+const rapat = (t) => String(t).replaceAll('Rp ', 'Rp\u00a0');
+---
+{bagian.map((b) => <Fragment>
+  <h2>{b.h2}</h2>
+  {b.rumus && <p class="rumus">{rapat(b.rumus)}</p>}
+  {(b.p || []).map((t) => <p>{rapat(t)}</p>)}
+  {b.ol && <ol>{b.ol.map((t) => <li>{rapat(t)}</li>)}</ol>}
+  {b.ul && <ul>{b.ul.map((t) => <li>{rapat(t)}</li>)}</ul>}
+  {b.pre && <pre class="contoh">{b.pre}</pre>}
+  {b.tabel && <div class="geser" tabindex="0" role="region" aria-label={b.tabel.nama}>
+    <table>
+      <thead><tr>{b.tabel.kepala.map((t) => <th scope="col">{t}</th>)}</tr></thead>
+      <tbody>{b.tabel.baris.map((r) => <tr>{r.map((t, i) => <td data-kolom={b.tabel.kepala[i]}>{rapat(t)}</td>)}</tr>)}</tbody>
+    </table>
+  </div>}
+  {(b.akhir || []).map((t) => <p>{rapat(t)}</p>)}
+</Fragment>)}
+<h2>Yang sering ditanyakan</h2>
+<dl>{tanyaJawab.map(([q, a]) => <Fragment><dt>{q}</dt><dd>{rapat(a)}</dd></Fragment>)}</dl>

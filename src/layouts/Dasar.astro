@@ -1,0 +1,43 @@
+---
+// Kerangka semua halaman. Aturan keamanan (CSP) diambil dari _headers supaya cuma ada satu sumber.
+import headers from '../../_headers?raw';
+import { NAMA, SITUS, WARNA, TEMA, IKON_TEKS } from '../data/halaman.mjs';
+const { judul, deskripsi, jalur, ld = [], indeks = true, aplikasi = [] } = Astro.props;
+const alamat = SITUS + jalur;
+const csp = /Content-Security-Policy: (.+)/.exec(headers)[1].trim().replace("; frame-ancestors 'none'", '');
+---
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Tanpa skrip luar, tanpa permintaan keluar. -->
+<meta http-equiv="Content-Security-Policy" content={csp}>
+<title>{judul}</title>
+<meta name="description" content={deskripsi}>
+{indeks ? <link rel="canonical" href={alamat}> : <meta name="robots" content="noindex">}
+{indeks && <Fragment>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content={NAMA}>
+<meta property="og:locale" content="id_ID">
+<meta property="og:title" content={judul}>
+<meta property="og:description" content={deskripsi}>
+<meta property="og:url" content={alamat}>
+<meta property="og:image" content={`${SITUS}/icons/icon-512.png`}>
+<meta name="twitter:card" content="summary">
+</Fragment>}
+<meta name="theme-color" content={WARNA}>
+<meta name="color-scheme" content={TEMA}>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icons/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content={IKON_TEKS}>
+<link rel="stylesheet" href="/css/style.css">
+{aplikasi.map((f) => <link rel="modulepreload" href={f}>)}
+{ld.map((x) => <script is:inline type="application/ld+json" set:html={JSON.stringify(x).replaceAll('<', '\\u003c')} />)}
+</head>
+<body>
+<slot />
+</body>
+</html>

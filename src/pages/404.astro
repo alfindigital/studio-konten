@@ -1,0 +1,14 @@
+---
+import Dasar from '../layouts/Dasar.astro';
+import Kepala from '../components/Kepala.astro';
+import { HALAMAN, NAMA } from '../data/halaman.mjs';
+---
+<Dasar judul={`Halaman tidak ditemukan | ${NAMA}`} deskripsi={`Alamat ini tidak ada di ${NAMA}.`} jalur="/404.html" indeks={false}>
+  <Kepala awal="/" />
+  <main id="main" class="terang panduan" tabindex="-1">
+    <h1>Halaman tidak ditemukan</h1>
+    <p class="tanya">Alamat yang kamu buka tidak ada.</p>
+    <p><a class="btn btn--primary" href="/">Buka {NAMA}</a></p>
+    <ul class="lain">{HALAMAN.map((h) => <li><a href={h.jalur}>{h.h1}</a><br>{h.tanya}</li>)}</ul>
+  </main>
+</Dasar>

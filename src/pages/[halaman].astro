@@ -1,0 +1,22 @@
+---
+// Satu halaman panduan per alat. Alatnya sendiri tetap di halaman depan.
+import Dasar from '../layouts/Dasar.astro';
+import Kepala from '../components/Kepala.astro';
+import Isi from '../components/Isi.astro';
+import { HALAMAN, NAMA } from '../data/halaman.mjs';
+import { skemaHalaman } from '../data/skema.mjs';
+export const getStaticPaths = () => HALAMAN.map((h) => ({ params: { halaman: h.jalur.replaceAll('/', '') }, props: { h } }));
+const { h } = Astro.props;
+---
+<Dasar judul={h.judul} deskripsi={h.deskripsi} jalur={h.jalur} ld={skemaHalaman(h)}>
+  <Kepala awal="/" />
+  <main id="main" class="terang panduan" tabindex="-1">
+    <p><a href="/">{NAMA}</a></p>
+    <h1>{h.h1}</h1>
+    <p class="tanya">{h.tanya}</p>
+    <p><a class="btn btn--primary" href={`/${h.buka[1]}`}>{h.buka[0]}</a></p>
+    <Isi bagian={h.bagian} tanyaJawab={h.tanyaJawab} />
+    <h2>Panduan lain</h2>
+    <ul class="lain">{HALAMAN.filter((x) => x !== h).map((x) => <li><a href={x.jalur}>{x.h1}</a><br>{x.tanya}</li>)}</ul>
+  </main>
+</Dasar>

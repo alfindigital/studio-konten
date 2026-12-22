@@ -136,3 +136,38 @@ dialog .scroll { max-height: 42vh; overflow: auto; }
 .toast { pointer-events: none; position: fixed; left: 12px; right: 12px; bottom: 14px; max-width: 520px; margin: 0 auto; padding: 12px 14px; border-radius: 6px; background: var(--ink); color: var(--bg); font-weight: 600; z-index: 30; visibility: hidden; }
 .toast.show { visibility: visible; }
 @media (max-width: 420px) { .reel a { grid-template-columns: 4.8rem minmax(0, 1fr); } .tape { font-size: .9rem; } }
+
+/* ---------- penjelasan di halaman depan dan halaman panduan ---------- */
+main:has(~ .terang:not([hidden])) { padding-bottom: 24px; }
+.terang { max-width: 820px; margin: 0 auto; padding: 0 14px 72px; }
+main.terang { padding-top: 22px; }
+.terang > * { max-width: 68ch; }
+.terang > .geser, .terang > h2 { max-width: none; }
+.terang p { margin: 0 0 10px; }
+.terang h2 { margin: 30px 0 10px; padding-top: 16px; border-top: 2px solid var(--ink); font-family: var(--head); font-size: 1.35rem; }
+.terang ul, .terang ol { margin: 0 0 12px; padding-left: 24px; }
+.terang li { margin: 4px 0; }
+.terang dl { margin: 0; }
+.terang dt { font-weight: 700; margin-top: 14px; }
+.terang dd { margin: 2px 0 0; }
+.terang .tanya { font-size: 1.15rem; color: var(--muted); margin: 8px 0 16px; }
+.terang .rumus { padding: 12px 14px; border: 2px solid var(--primary); background: var(--surface); font-weight: 700; }
+.terang .contoh { margin: 0 0 12px; padding: 12px 14px; border: 1px solid var(--line); background: var(--surface); font: inherit; white-space: pre-wrap; overflow-wrap: break-word; }
+.terang .geser { overflow-x: auto; overflow-wrap: normal; margin: 0 0 12px; border: 1px solid var(--line); background: var(--surface); }
+.terang table { table-layout: auto; width: 100%; border-collapse: collapse; font-size: .92rem; }
+.terang th, .terang td { width: auto; max-width: none; overflow: visible; padding: 8px 12px; border: 0; border-bottom: 1px solid var(--line); background: none; text-align: left; vertical-align: top; white-space: normal; }
+.terang tr:last-child td { border-bottom: 0; }
+/* Di HP tiap baris tabel disusun ke bawah, supaya kolom hasil tidak terpotong. */
+@media (max-width: 599px) {
+  .terang table, .terang tbody, .terang tr, .terang td { display: block; }
+  .terang thead { display: none; }
+  .terang tr { padding: 10px 12px; border-bottom: 1px solid var(--line); }
+  .terang tr:last-child { border-bottom: 0; }
+  .terang td { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: 10px; padding: 3px 0; border: 0; overflow-wrap: anywhere; }
+  .terang td:empty { display: none; }
+  .terang td::before { content: attr(data-kolom); color: var(--muted); }
+}
+.terang .lain { list-style: none; padding: 0; }
+.terang .lain li { margin: 0; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.terang .lain a { display: inline-block; padding: 8px 0 4px; font-weight: 700; }
+@media print { #terang { display: none; } }

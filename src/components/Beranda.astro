@@ -1,0 +1,10 @@
+---
+// Penjelasan di bawah aplikasi pada halaman depan. js/app.js menyembunyikannya saat sebuah alat dibuka.
+import Isi from './Isi.astro';
+import { BERANDA, HALAMAN } from '../data/halaman.mjs';
+---
+<section class="terang" id="terang" aria-label="Penjelasan">
+  <Isi bagian={BERANDA.bagian} tanyaJawab={BERANDA.tanyaJawab} />
+  <h2>Panduan dan contoh</h2>
+  <ul class="lain">{HALAMAN.map((h) => <li><a href={h.jalur}>{h.h1}</a><br>{h.tanya}</li>)}</ul>
+</section>

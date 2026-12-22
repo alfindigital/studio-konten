@@ -1,10 +1,15 @@
 // Service worker: simpan berkas aplikasi supaya bisa dibuka tanpa internet.
-// Naikkan VERSI setiap kali berkas aplikasi berubah.
-const VERSI = 'studio-konten-v3';
+// Naikkan VERSI setiap kali berkas aplikasi atau daftar halaman berubah.
+const VERSI = 'studio-konten-v4';
 const BERKAS = [
-  './', 'index.html', 'css/style.css', 'manifest.webmanifest',
-  'js/angka.js', 'js/app.js', 'js/backup.js', 'js/ctx.js', 'js/engine.js', 'js/katalog.js', 'js/mp4.js', 'js/pembuka.js', 'js/sample.js', 'js/store.js', 'js/takarir.js', 'js/ui.js', 'js/view-angka.js', 'js/view-home.js', 'js/view-katalog.js', 'js/view-pembuka.js', 'js/view-takarir.js', 'js/webm.js', 'js/zip.js',
-  'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png', 'icons/favicon-32.png',
+  '/', '/cek-takarir-srt/', '/banding-pembuka-video/', '/foto-katalog-produk/',
+  '/animasi-perbandingan-angka/',
+  '/manifest.webmanifest', '/css/style.css', '/js/angka.js', '/js/app.js', '/js/backup.js',
+  '/js/beranda.js', '/js/ctx.js', '/js/engine.js', '/js/katalog.js', '/js/mp4.js',
+  '/js/pembuka.js', '/js/sample.js', '/js/store.js', '/js/takarir.js', '/js/ui.js',
+  '/js/view-angka.js', '/js/view-home.js', '/js/view-katalog.js', '/js/view-pembuka.js', '/js/view-takarir.js',
+  '/js/webm.js', '/js/zip.js',
+  '/icons/apple-touch-icon.png', '/icons/favicon-32.png', '/icons/icon-192.png', '/icons/icon-512.png',
 ];
 
 self.addEventListener('install', (e) => {
@@ -35,6 +40,10 @@ self.addEventListener('fetch', (e) => {
         if (res.ok) { const copy = res.clone(); caches.open(VERSI).then((c) => c.put(req, copy)); }
         return res;
       })
-      .catch(() => caches.match(req, { ignoreSearch: true }).then((hit) => hit || caches.match('index.html')))
+      .catch(async () => {
+        // Hanya dari versi ini, supaya halaman dan skripnya selalu sepasang.
+        const c = await caches.open(VERSI);
+        return (await c.match(req, { ignoreSearch: true })) || (req.mode === 'navigate' && (await c.match('/'))) || Response.error();
+      })
   );
 });

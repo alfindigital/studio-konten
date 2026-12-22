@@ -1,13 +1,17 @@
 {
   "name": "studio-konten",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Cek takarir, banding pembuka video, foto katalog, dan angka bergerak. Jalan di browser, berkas tetap di perangkatmu.",
   "type": "module",
   "private": true,
   "license": "MIT",
   "scripts": {
-    "test": "node --test",
-    "start": "node tools/serve.js",
+    "build": "node tools/build.mjs",
+    "test": "npm run build && node --test",
+    "start": "npm run build && node tools/serve.js",
     "icons": "node tools/make-icons.js"
+  },
+  "devDependencies": {
+    "astro": "^7.5.3"
   }
 }
