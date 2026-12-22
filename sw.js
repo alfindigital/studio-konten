@@ -1,6 +1,6 @@
 // Service worker: simpan berkas aplikasi supaya bisa dibuka tanpa internet.
 // Naikkan VERSI setiap kali berkas aplikasi berubah.
-const VERSI = 'studio-konten-v2';
+const VERSI = 'studio-konten-v3';
 const BERKAS = [
   './', 'index.html', 'css/style.css', 'manifest.webmanifest',
   'js/angka.js', 'js/app.js', 'js/backup.js', 'js/ctx.js', 'js/engine.js', 'js/katalog.js', 'js/mp4.js', 'js/pembuka.js', 'js/sample.js', 'js/store.js', 'js/takarir.js', 'js/ui.js', 'js/view-angka.js', 'js/view-home.js', 'js/view-katalog.js', 'js/view-pembuka.js', 'js/view-takarir.js', 'js/webm.js', 'js/zip.js',

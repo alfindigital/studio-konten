@@ -133,6 +133,6 @@ td input { text-align: center; padding: 4px; }
 dialog { width: min(640px, calc(100vw - 24px)); max-height: 86vh; border: 2px solid var(--ink); border-radius: 8px; background: var(--surface); color: var(--ink); padding: 16px; }
 dialog::backdrop { background: rgb(0 0 0 / .6); }
 dialog .scroll { max-height: 42vh; overflow: auto; }
-.toast { position: fixed; left: 12px; right: 12px; bottom: 14px; max-width: 520px; margin: 0 auto; padding: 12px 14px; border-radius: 6px; background: var(--ink); color: var(--bg); font-weight: 600; z-index: 30; visibility: hidden; }
+.toast { pointer-events: none; position: fixed; left: 12px; right: 12px; bottom: 14px; max-width: 520px; margin: 0 auto; padding: 12px 14px; border-radius: 6px; background: var(--ink); color: var(--bg); font-weight: 600; z-index: 30; visibility: hidden; }
 .toast.show { visibility: visible; }
 @media (max-width: 420px) { .reel a { grid-template-columns: 4.8rem minmax(0, 1fr); } .tape { font-size: .9rem; } }
