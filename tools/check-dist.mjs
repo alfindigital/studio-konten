@@ -1,7 +1,8 @@
 // Gagal kalau halaman publik tidak terbaca mesin pencari, tautan putus, aturan keamanan longgar, atau daftar offline basi.
+import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 import { HALAMAN, SITUS } from '../src/data/halaman.mjs';
 
 const dist = fileURLToPath(new URL('../dist', import.meta.url));
@@ -25,6 +26,8 @@ for (const jalur of [...jalurSemua, '/404.html']) {
   cek(t && t.length <= 65 && !judul.has(t), `${jalur}: judul kosong, kembar, atau lebih dari 65 huruf (${t?.length})`);
   judul.add(t);
   cek((h.match(/<h1[ >]/g) || []).length === 1, `${jalur}: h1 harus tepat satu`);
+  cek(h.includes('<link rel="stylesheet" href="/css/style.css"'), `${jalur}: gaya tidak dipasang`);
+  cek(/<main id="main"/.test(h), `${jalur}: id="main" hilang`);
   cek(!h.includes('\u2014'), `${jalur}: ada tanda pisah panjang`);
   cek(!/undefined|\bNaN\b|\[object/.test(h), `${jalur}: ada nilai rusak`);
   cek(h.includes(`content="${csp}"`), `${jalur}: CSP beda dengan _headers`);
@@ -48,6 +51,19 @@ for (const jalur of [...jalurSemua, '/404.html']) {
   cek(baca('/sitemap.xml').includes(`<loc>${SITUS}${jalur}</loc>`), `${jalur}: tidak ada di sitemap`);
   console.log(`[check] ${jalur} ${kata(h)} kata`);
 }
+// Tanpa ini halaman depan tampil, tapi aplikasinya mati.
+const depan = baca('/');
+cek(depan.includes('<script type="module" src="/js/app.js">'), '/: skrip aplikasi tidak dipasang');
+for (const id of ['skip', 'terang']) cek(depan.includes(`id="${id}"`), `/: id="${id}" hilang`);
+cek(baca('/js/app.js').includes("getElementById('skip')"), 'js/app.js: tautan "Lewati ke isi" belum ditangani, nanti dibaca sebagai rute');
+cek(baca('/css/style.css').trim().length > 0, 'css/style.css: tidak ada atau kosong');
+for (const f of readdirSync(join(dist, 'js')).filter((n) => n.endsWith('.js'))) {
+  const jalur = join(dist, 'js', f);
+  try { execFileSync(process.execPath, ['--check', jalur], { stdio: 'pipe' }); } catch (e) { galat.push(`js/${f}: tidak bisa dibaca browser\n${e.stderr}`); }
+  for (const [, impor] of readFileSync(jalur, 'utf8').matchAll(/(?:from|import)\s*\(?\s*['"](\.[^'"]+)['"]/g)) cek(existsSync(join(dirname(jalur), impor)), `js/${f}: berkas ${impor} tidak ada`);
+}
+cek(baca('/robots.txt').includes(`Sitemap: ${SITUS}/sitemap.xml`) && !/^Disallow: *\/\s*$/m.test(baca('/robots.txt')), 'robots.txt: tidak ada, tanpa sitemap, atau menutup situs');
+for (const jalur of jalurSemua) cek(baca('/llms.txt').includes(`(${SITUS}${jalur})`), `llms.txt: ${jalur} tidak ada`);
 // Daftar offline harus persis sama dengan halaman dan berkas yang dipakai aplikasi.
 const wajib = [...jalurSemua, '/manifest.webmanifest', ...['css', 'js', 'icons'].flatMap((d) => readdirSync(join(dist, d)).map((f) => `/${d}/${f}`))];
 for (const b of wajib) cek(offline.includes(b), `sw.js: ${b} belum masuk daftar offline`);
