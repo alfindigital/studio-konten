@@ -11,6 +11,12 @@
     "start": "npm run build && node tools/serve.js",
     "icons": "node tools/make-icons.js"
   },
+  "overrides": {
+    "svgo": {
+      "css-select": "7.0.0",
+      "css-what": "8.1.0"
+    }
+  },
   "devDependencies": {
     "astro": "^7.5.3"
   }
