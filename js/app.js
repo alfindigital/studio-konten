@@ -2,6 +2,7 @@
 import { h, fill, button, link, pageHead, toast } from './ui.js';
 import { store, hooks, theme } from './ctx.js';
 import * as takarir from './view-takarir.js';
+import { viewShift, forgetShift } from './view-geser.js';
 import * as pembuka from './view-pembuka.js';
 import * as katalog from './view-katalog.js';
 import * as angka from './view-angka.js';
@@ -9,6 +10,8 @@ import { viewHome, viewData, downloadBackup } from './view-home.js';
 
 const main = document.getElementById('main');
 const banners = document.getElementById('banners');
+const siteTitle = document.title;
+const labels = [...document.querySelectorAll('[data-en]')].map(a => [a, a.textContent]);
 const TOOLS = { takarir, pembuka, katalog, angka };
 const ROUTES = { '': ['', viewHome], takarir: ['takarir', takarir.view], pembuka: ['pembuka', pembuka.view], foto: ['katalog', katalog.view], angka: ['angka', angka.view], data: ['', viewData] };
 
@@ -19,8 +22,16 @@ hooks.cleanup = (fn) => cleanups.push(fn);
 
 function render() {
   for (const fn of cleanups.splice(0)) fn();
-  const name = location.hash.replace(/^#\/?/, '').split('/')[0];
-  const route = ROUTES[name];
+  const path = location.hash.replace(/^#\/?/, '');
+  const name = path.split('/')[0];
+  const english = path === 'takarir/shift';
+  const shifting = english || path === 'takarir/geser';
+  if (!shifting) forgetShift();
+  const route = shifting ? ['', () => viewShift(english, store.data('takarir'))] : ROUTES[name];
+  document.documentElement.lang = english ? 'en' : 'id';
+  document.title = shifting ? (english ? 'Shift subtitles | Studio Konten' : 'Geser waktu takarir | Studio Konten') : siteTitle;
+  for (const [a, original] of labels) a.textContent = english ? a.dataset.en : original;
+  document.querySelector('.tabs').setAttribute('aria-label', english ? 'Main menu' : 'Menu utama');
   tool = route ? route[0] : '';
   for (const a of document.querySelectorAll('[data-tab]')) {
     if (a.dataset.tab === name) a.setAttribute('aria-current', 'page');
@@ -56,7 +67,7 @@ function renderBanners() {
 hooks.render = render;
 hooks.banners = renderBanners;
 // sesudah pulihkan atau hapus semua: berkas di memori ikut dilepas
-hooks.reset = () => { for (const t of Object.values(TOOLS)) t.forget(); render(); };
+hooks.reset = () => { for (const t of Object.values(TOOLS)) t.forget(); forgetShift(); render(); };
 
 document.getElementById('skip').addEventListener('click', (e) => { e.preventDefault(); main.focus(); });
 theme.apply();

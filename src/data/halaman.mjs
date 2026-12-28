@@ -89,6 +89,14 @@ export const HALAMAN = [
         ],
       },
       {
+        h2: 'Kalau semua teks terlambat muncul',
+        p: [
+          'Di Cek Takarir, pilih Geser waktu. Pilih berkas atau tempel teks SRT atau VTT. Untuk memakai teks yang sedang diperiksa, pilih Ambil dari Cek Takarir.',
+          'Kalau suara terdengar 1,5 detik sebelum teks muncul, pilih Lebih awal dan isi 1,5 detik. Teks yang semula tampil dari detik 3 sampai 5,5 kini tampil dari detik 1,5 sampai 4.',
+          'Bandingkan kedua waktu di pratinjau. Unduh salinan sebelum meninggalkan halaman. Semua takarir bergeser sama jauh dan durasinya tetap.',
+        ],
+      },
+      {
         h2: 'Contoh temuan',
         p: ['Takarir contoh tentang keripik tempe ini karangan. Cue adalah satu potong teks yang tampil di layar.'],
         tabel: { nama: 'Temuan dari takarir contoh', kepala: ['Letak', 'Masalah', 'Perbaikan'], baris: temuan },

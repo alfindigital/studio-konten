@@ -244,7 +244,9 @@ export function view() {
   refresh();
 
   return [
-    pageHead('Cek Takarir', mode ? null : button('Coba contoh', () => { sessions.delete(true); store.startSample(TOOL, sampleTakarir()); hooks.render(); }, 'btn--small')),
+    pageHead('Cek Takarir', actions(
+      h('a', { class: 'btn btn--small', href: '#/takarir/geser' }, 'Geser waktu'),
+      mode ? null : button('Coba contoh', () => { sessions.delete(true); store.startSample(TOOL, sampleTakarir()); hooks.render(); }, 'btn--small'))),
     h('p', {}, 'Cari waktu yang bertabrakan, baris kepanjangan, dan istilah yang salah tulis. Tidak ada yang berubah tanpa kamu tekan.'),
     fileInput('Berkas takarir (SRT atau VTT)', '.srt,.vtt,text/vtt,application/x-subrip', async ([file]) => {
       if (file.size > T.MAX_CAPTION_CHARS * 3) return toast('Berkasnya terlalu besar untuk takarir.');

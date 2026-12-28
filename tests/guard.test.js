@@ -41,9 +41,16 @@ test('service worker menyimpan semua berkas aplikasi', () => {
 });
 
 test('logika murni tidak menyentuh halaman atau penyimpanan', () => {
-  for (const f of ['takarir', 'pembuka', 'katalog', 'angka', 'zip', 'webm', 'mp4', 'backup', 'store']) {
+  for (const f of ['takarir', 'geser', 'pembuka', 'katalog', 'angka', 'zip', 'webm', 'mp4', 'backup', 'store']) {
     assert.doesNotMatch(read(`js/${f}.js`), /\bdocument\.|\bwindow\.|\blocalStorage\.\w|from '\.\/(ui|ctx|view-|engine)/, f);
   }
+});
+
+test('geser waktu hanya membuat salinan unduhan, tanpa penyimpanan atau unggahan', () => {
+  for (const f of ['js/geser.js', 'js/view-geser.js']) {
+    assert.doesNotMatch(read(f), /\b(commit|localStorage|sessionStorage|indexedDB|fetch|XMLHttpRequest|sendBeacon|WebSocket|caches|store)\b/, f);
+  }
+  assert.match(read('js/view-geser.js'), /\bdownload\(/);
 });
 
 test('foto dan video tidak pernah ditulis ke penyimpanan', () => {

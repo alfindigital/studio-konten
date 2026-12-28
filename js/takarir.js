@@ -72,7 +72,11 @@ export function parseCaptions(input) {
       rows = rows.slice(cut);
       at += cut;
     }
-    if (format === 'vtt' && /^(NOTE|STYLE|REGION)(\s|$)/.test(rows[0])) { doc.items.push({ type: 'other', raw: rows.join('\n') }); return; }
+    // NOTE, STYLE, dan REGION juga bisa jadi pengenal cue bila diikuti baris waktu.
+    if (format === 'vtt' && /^(NOTE|STYLE|REGION)(\s|$)/.test(rows[0]) && !rows.some(line => line.includes('-->'))) {
+      doc.items.push({ type: 'other', raw: rows.join('\n') });
+      return;
+    }
     const marks = rows.map((l, i) => (TIMING.test(l) ? i : -1)).filter((i) => i >= 0);
     if (!marks.length) { bad(rows, at); return; }
     // nomor atau pengenal cue ada tepat di atas baris waktu
@@ -84,7 +88,7 @@ export function parseCaptions(input) {
       while (body.length && !body[body.length - 1].trim()) body.pop();
       if (k > 0) doc.joined += 1;
       doc.items.push({
-        type: 'cue', uid: nextUid(), id: idAt[k] < i ? rows[idAt[k]] : null,
+        type: 'cue', uid: nextUid(), line: at + i, id: idAt[k] < i ? rows[idAt[k]] : null,
         start: parseStamp(m[1]), end: parseStamp(m[2]), startRaw: m[1], endRaw: m[2], settings: m[3], timing: rows[i], lines: body,
       });
     });

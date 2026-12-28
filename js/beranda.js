@@ -5,7 +5,7 @@ export const BERANDA = {
   hint: 'Teks dan pengaturan tersimpan di browser ini. Video, foto, dan audio tidak disimpan.',
 };
 export const TOOLS = [
-  ['takarir', 'Cek Takarir', 'Periksa berkas SRT atau VTT sebelum dipasang di video.', 'SRT / VTT'],
+  ['takarir', 'Cek Takarir', 'Periksa teks atau geser semua waktu di berkas SRT dan VTT.', 'SRT / VTT'],
   ['pembuka', 'Banding Pembuka', 'Satu isi, tiga pembuka, jadi tiga video untuk dibandingkan.', 'A / B / C'],
   ['foto', 'Foto Katalog', 'Potong dan terangkan sampai 10 foto produk sekaligus.', 'ZIP'],
   ['angka', 'Angka Bergerak', 'Dua angka jadi animasi perbandingan 15 detik.', '00:15'],

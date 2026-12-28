@@ -4,6 +4,12 @@ Empat alat offline untuk penjual, pembuat iklan, warung makan, dan guru yang mem
 
 **Coba langsung:** https://studio-konten.pages.dev
 
+[Geser waktu takarir](https://studio-konten.pages.dev/#/takarir/geser) · [Shift subtitles in English](https://studio-konten.pages.dev/#/takarir/shift)
+
+Teks muncul 1,5 detik setelah suara? Buka **Cek Takarir** lalu pilih **Geser waktu**.
+Pilih **Lebih awal** dan isi **1,5** detik. Contoh pertama berpindah dari detik 3 ke 1,5 dan tetap tampil 2,5 detik.
+Periksa pratinjau, lalu unduh salinan dalam format asal. Kalau ada waktu yang melewati detik nol, kurangi pergeseran.
+
 ## Yang bisa dilakukan
 
 - **Cek Takarir:** muat atau tempel SRT/VTT, tonton bersama videonya, lalu lihat cue yang tumpang tindih, terbalik, tidak urut, kosong, lebih dari dua baris, kepanjangan, terlalu cepat dibaca, atau memuat istilah yang salah tulis. Tiap perbaikan ditampilkan sebelum dan sesudah, dan bisa dibatalkan.
@@ -23,7 +29,8 @@ Tiap alat punya "Coba contoh" berisi data karangan yang terpisah dari pekerjaanm
 
 ## Privasi
 
-- Teks dan pengaturan disimpan di `localStorage` browser perangkatmu. Video, foto, dan audio tidak disimpan sama sekali.
+- Mode Geser waktu bekerja di memori tab. Perubahan tidak masuk cadangan. Unduh salinan sebelum keluar dari mode ini.
+- Alat lain menyimpan teks dan pengaturan di `localStorage` browser perangkatmu. Video, foto, dan audio tidak disimpan.
 - Tidak ada server, akun, iklan, pelacak, huruf dari luar, atau musik bawaan. Aplikasi hanya memuat berkasnya sendiri.
 - Menu Data menyediakan cadangan dan pemulihan JSON. Data tidak dienkripsi.
 
@@ -38,6 +45,7 @@ Tiap alat punya "Coba contoh" berisi data karangan yang terpisah dari pekerjaanm
 - **HEIC** tidak bisa dibaca kebanyakan browser. Ubah dulu ke JPEG.
 - Teks takarir dibaca sebagai UTF-8. Berkas lama yang bukan UTF-8 dibaca sebagai Windows-1252 dan aplikasi memberi tahu. Penyandian lain bisa salah baca.
 - Ekspor takarir selalu UTF-8. Pengaturan posisi VTT, catatan, dan gaya tidak ikut ke SRT.
+- Geser waktu mengubah semua waktu dengan selisih yang sama. Jika selisih membesar sepanjang video, koreksi bagian yang berbeda secara terpisah.
 - Aplikasi tidak tahu versi pembuka mana yang lebih laku, dan tidak memeriksa kebenaran angka yang kamu ketik.
 - Video, foto, dan catatan contoh hilang saat halaman dimuat ulang.
 - Diuji di browser berbasis Chromium di komputer. Safari, Firefox, dan HP asli belum diuji.
