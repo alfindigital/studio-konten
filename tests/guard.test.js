@@ -10,7 +10,7 @@ const js = list('js');
 const src = readdirSync(new URL('src/', root), { recursive: true }).filter((f) => /\.\w+$/.test(f)).map((f) => `src/${f.replaceAll('\\', '/')}`);
 // Halaman jadi. Alamat situs sendiri dan schema.org di dalamnya cuma keterangan, bukan permintaan keluar.
 const HALAMAN = 'dist/index.html';
-const tanpaAlamatSendiri = (f) => read(f).replaceAll(/https:\/\/studio-konten\.pages\.dev|https:\/\/schema\.org/g, '');
+const tanpaAlamatSendiri = (f) => read(f).replaceAll(/https:\/\/kontenkit\.web\.id|https:\/\/schema\.org/g, '');
 const all = [...js, ...src, 'astro.config.mjs', HALAMAN, ...list('css'), ...list('tests'), ...list('tools'), 'sw.js', 'manifest.webmanifest', '_headers', 'README.md', 'package.json', 'LICENSE'];
 
 test('tidak ada innerHTML, eval, penulisan HTML mentah, atau atribut style', () => {

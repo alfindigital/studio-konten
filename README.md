@@ -2,9 +2,9 @@
 
 Empat alat offline untuk penjual, pembuat iklan, warung makan, dan guru yang membuat video pendek dan unggahan produk. Jalan di browser, tanpa akun, tanpa tanda air, tanpa AI, dan tidak ada berkas yang diunggah.
 
-**Coba langsung:** https://studio-konten.pages.dev
+**Coba langsung:** https://kontenkit.web.id
 
-[Geser waktu takarir](https://studio-konten.pages.dev/#/takarir/geser) · [Shift subtitles in English](https://studio-konten.pages.dev/#/takarir/shift)
+[Geser waktu takarir](https://kontenkit.web.id/#/takarir/geser) · [Shift subtitles in English](https://kontenkit.web.id/#/takarir/shift)
 
 Teks muncul 1,5 detik setelah suara? Buka **Cek Takarir** lalu pilih **Geser waktu**.
 Pilih **Lebih awal** dan isi **1,5** detik. Contoh pertama berpindah dari detik 3 ke 1,5 dan tetap tampil 2,5 detik.

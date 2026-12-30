@@ -8,7 +8,7 @@ import { sampleTakarir, sampleClips, sampleAngka } from '../../js/sample.js';
 
 export const NAMA = 'Studio Konten';
 export const IKON_TEKS = 'Studio Konten';
-export const SITUS = 'https://studio-konten.pages.dev';
+export const SITUS = 'https://kontenkit.web.id';
 export const WARNA = '#15171c';
 export const TEMA = 'light dark';
 export const KATEGORI = 'MultimediaApplication';
